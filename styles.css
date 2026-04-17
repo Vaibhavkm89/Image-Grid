@@ -1,0 +1,160 @@
+/* Base Styles & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 3rem 1rem;
+}
+
+/* Header Styling */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.gallery-header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.gallery-header p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Grid Container Setup */
+.grid-container {
+    display: grid;
+    /* 4-column layout for desktop */
+    grid-template-columns: repeat(4, 1fr);
+    /* Base row height */
+    grid-auto-rows: 250px;
+    /* Spacing between grid items */
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Grid Item Base */
+.grid-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    background-color: #e9ecef; /* Placeholder color before image loads */
+    /* Hardware acceleration for smoother animations */
+    transform: translateZ(0);
+}
+
+/* Image Styling & Animation */
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease;
+}
+
+/* Hover Effect */
+.grid-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.1);
+}
+
+/* ------------- Desktop Layout Spans ------------- */
+
+/* Item 1: Large featured image - spans 2 cols, 2 rows */
+.item-1 {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* Item 2: Wide image - spans 2 cols */
+.item-2 {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+/* Item 3: Tall image - spans 2 rows */
+.item-3 {
+    grid-column: span 1;
+    grid-row: span 2;
+}
+
+/* Item 4: Regular layout */
+.item-4 {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+/* Item 5: Regular layout */
+.item-5 {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+/* Item 6: Wide bottom image - spans 2 cols */
+.item-6 {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+/* ------------- Tablet Layout (2 columns) ------------- */
+@media (max-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 300px;
+    }
+
+    /* Redefine spans for 2-column layout */
+    .item-1 {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .item-2, .item-3, .item-4, .item-5 {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .item-6 {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+
+/* ------------- Mobile Layout (1 column) ------------- */
+@media (max-width: 640px) {
+    body {
+        padding: 2rem 1rem;
+    }
+
+    .gallery-header {
+        margin-bottom: 2rem;
+    }
+
+    .gallery-header h1 {
+        font-size: 2rem;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 280px;
+        gap: 1rem;
+    }
+
+    /* Stack universally; all items take full width and single row height */
+    .item-1, .item-2, .item-3, .item-4, .item-5, .item-6 {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
